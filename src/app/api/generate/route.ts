@@ -59,8 +59,8 @@ export async function POST(req: NextRequest) {
     const validPlatforms: Platform[] = ['linkedin','facebook','instagram','fiverr','upwork','freelancer']
     const validVariants: ContentVariant[] = ['client-focused','portfolio','recruitment','technical','viral']
 
-    const cleanPlatforms = platforms.filter(p => validPlatforms.includes(p))
-    const cleanVariants  = variants.filter(v => validVariants.includes(v))
+    const cleanPlatforms = platforms.filter((p: any) => validPlatforms.includes(p as Platform))
+    const cleanVariants  = variants.filter((v: any) => validVariants.includes(v as ContentVariant))
 
     if (cleanPlatforms.length === 0) return NextResponse.json({ error: 'No valid platforms specified' }, { status: 400 })
     if (cleanVariants.length  === 0) return NextResponse.json({ error: 'No valid variants specified'  }, { status: 400 })

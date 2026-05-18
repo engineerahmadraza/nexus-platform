@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
 export async function middleware(req: NextRequest) {
-  const res = createMiddlewareClient ? NextResponse.next() : NextResponse.next()
+  const res = NextResponse.next()
   
   try {
     const supabase = createMiddlewareClient({ req, res })
